@@ -12,7 +12,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/postbuild.mjs",
     "preview": "astro preview --port 4321",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "astro sync && tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
     "check": "npm run typecheck && npm test && npm run build && npm run test:e2e"
