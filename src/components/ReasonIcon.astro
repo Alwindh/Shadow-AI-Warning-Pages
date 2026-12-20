@@ -1,0 +1,32 @@
+---
+// Simple 24px line icons, drawn in the text colour. Decorative: the title next to each says it all.
+interface Props {
+  kind: 'data' | 'privacy' | 'legal' | 'accuracy' | 'security';
+}
+const paths: Record<Props['kind'], string> = {
+  // cloud with arrow going out
+  data: 'M7 18a5 5 0 0 1-.6-9.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9H15M12 11v9M9 14l3-3 3 3',
+  // person with shield-ish circle
+  privacy: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0',
+  // scales
+  legal: 'M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0L5 7Zm14 0-3 7a3 3 0 0 0 6 0l-3-7Z',
+  // speech bubble with question mark
+  accuracy: 'M4 5h16v11H9l-5 4V5ZM10 9a2 2 0 1 1 3 1.7c-.6.4-1 .8-1 1.3M12 14h.01',
+  // padlock
+  security: 'M6 11h12v10H6V11Zm2 0V8a4 4 0 0 1 8 0v3M12 15v2',
+};
+const { kind } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d={paths[kind]} />
+</svg>

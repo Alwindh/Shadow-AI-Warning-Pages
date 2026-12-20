@@ -12,12 +12,18 @@ afterEach(() => vi.unstubAllGlobals());
 describe('loggers', () => {
   it('sends an Application Insights event envelope to /v2/track', async () => {
     const calls = captureBeacon();
-    createAppInsightsLogger('https://westeurope-5.in.applicationinsights.azure.com/', 'aaaa-bbbb').track({ name: 'view', properties: { mode: 'warn', profile: 'default' } });
+    createAppInsightsLogger('https://westeurope-5.in.applicationinsights.azure.com/', 'aaaa-bbbb').track({
+      name: 'view',
+      properties: { mode: 'warn', profile: 'default' },
+    });
     expect(calls[0].url).toBe('https://westeurope-5.in.applicationinsights.azure.com/v2/track');
     const [env] = JSON.parse(await calls[0].body);
     expect(env.iKey).toBe('aaaa-bbbb');
     expect(env.name).toBe('Microsoft.ApplicationInsights.aaaabbbb.Event');
-    expect(env.data).toEqual({ baseType: 'EventData', baseData: { ver: 2, name: 'view', properties: { mode: 'warn', profile: 'default' } } });
+    expect(env.data).toEqual({
+      baseType: 'EventData',
+      baseData: { ver: 2, name: 'view', properties: { mode: 'warn', profile: 'default' } },
+    });
   });
 
   it('falls back to fetch when sendBeacon is refused', () => {
@@ -29,8 +35,14 @@ describe('loggers', () => {
   });
 
   it('never throws', () => {
-    vi.stubGlobal('navigator', { sendBeacon: () => { throw new Error('x'); } });
-    vi.stubGlobal('fetch', () => { throw new Error('y'); });
+    vi.stubGlobal('navigator', {
+      sendBeacon: () => {
+        throw new Error('x');
+      },
+    });
+    vi.stubGlobal('fetch', () => {
+      throw new Error('y');
+    });
     expect(() => createHttpLogger('https://log.example.com/e').track({ name: 'view', properties: {} })).not.toThrow();
   });
 });

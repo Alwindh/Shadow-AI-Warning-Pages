@@ -16,7 +16,13 @@ export const ui = {
     category: 'Category',
     rule: 'Rule',
     time: 'Time',
-    organisationNotice: 'Notice from {organisation}',
+    page: 'Page',
+    whyTitle: 'Why this matters',
+    continuing: 'Continuing…',
+    continuingTo: 'Continuing to {site}…',
+    copyDetails: 'Copy details',
+    copied: 'Details copied. Paste them into your service desk request.',
+    copyFailed: 'Copying did not work. Select the details above and copy them.',
   },
 } satisfies Record<Locale, unknown>;
 

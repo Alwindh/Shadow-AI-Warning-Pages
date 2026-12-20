@@ -10,7 +10,16 @@ describe('contrast', () => {
     expect(contrast('#777777', '#FFFFFF')).toBeCloseTo(4.48, 2);
   });
   it('flags unreadable palettes', () => {
-    const p = { background: '#FFFFFF', surface: '#FFFFFF', text: '#111111', mutedText: '#555555', primary: '#0F5FA6', primaryText: '#FFFFFF', warn: '#FFA500', block: '#B91C1C' };
+    const p = {
+      background: '#FFFFFF',
+      surface: '#FFFFFF',
+      text: '#111111',
+      mutedText: '#555555',
+      primary: '#0F5FA6',
+      primaryText: '#FFFFFF',
+      warn: '#FFA500',
+      block: '#B91C1C',
+    };
     expect(paletteProblems('light', p).join()).toMatch(/warn on surface/);
   });
 });
@@ -28,7 +37,8 @@ describe('site.config.ts', () => {
 });
 
 describe('connection string', () => {
-  const cs = 'InstrumentationKey=1111-2222;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://x/';
+  const cs =
+    'InstrumentationKey=1111-2222;IngestionEndpoint=https://westeurope-5.in.applicationinsights.azure.com/;LiveEndpoint=https://x/';
   it('reads key and endpoint', () => {
     expect(instrumentationKey(cs)).toBe('1111-2222');
     expect(ingestionEndpoint(cs)).toBe('https://westeurope-5.in.applicationinsights.azure.com/');

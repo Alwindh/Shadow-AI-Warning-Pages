@@ -2,12 +2,12 @@
 
 Off by default. When on, each page view and click sends one small event from the browser.
 
-| Event | When |
-| --- | --- |
-| `view` | Page shown |
+| Event         | When                             |
+| ------------- | -------------------------------- |
+| `view`        | Page shown                       |
 | `alternative` | Clicked the approved alternative |
-| `continue` | Clicked "Continue anyway" |
-| `read_more` | Clicked the policy link |
+| `continue`    | Clicked "Continue anyway"        |
+| `read_more`   | Clicked the policy link          |
 
 Properties: `mode`, `profile`, `locale`, `vendor`, `host` (only the host name), `category`, `rule` and `canContinue`. The full URL and user name are only added when you turn on `includeFullUrl` or `includeUser`. Check this with your privacy officer first, because both can be personal data under GDPR.
 

@@ -23,7 +23,10 @@ export const siteConfig = load();
 export function logoSvg(): string {
   if (!siteConfig.brand.logo) return '';
   const svg = readFileSync(resolve(process.cwd(), siteConfig.brand.logo), 'utf8');
-  return svg.replace(/<\?xml[^>]*>/, '').replace(/<!--[\s\S]*?-->/g, '').trim();
+  return svg
+    .replace(/<\?xml[^>]*>/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .trim();
 }
 
 /** Origin of the logging endpoint, for the CSP connect-src directive. */

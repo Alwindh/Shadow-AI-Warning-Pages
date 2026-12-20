@@ -18,12 +18,7 @@ export default defineConfig({
   security: {
     // Emits a strict Content-Security-Policy <meta> with hashes for the inline style and script.
     csp: {
-      directives: [
-        "default-src 'none'",
-        "img-src 'self' data:",
-        "base-uri 'none'",
-        "form-action 'none'",
-      ],
+      directives: ["default-src 'none'", "img-src 'self' data:", "base-uri 'none'", "form-action 'none'"],
     },
   },
 });

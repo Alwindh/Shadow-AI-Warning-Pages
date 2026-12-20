@@ -1,8 +1,0 @@
----
-import { getEntry } from 'astro:content';
-import WarningPage from '../components/WarningPage.astro';
-
-const entry = await getEntry('profiles', 'default');
-if (!entry) throw new Error('profiles/default.yaml is required: it is the page served at the site root.');
----
-<WarningPage id="default" profile={entry.data} />

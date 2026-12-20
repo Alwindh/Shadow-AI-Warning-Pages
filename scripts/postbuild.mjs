@@ -31,7 +31,12 @@ for (const file of htmlFiles(dist)) {
   }
   html = html.replace(meta[0], '').replace(/<meta charset="utf-8">/i, (m) => `${m}${meta[0]}`);
   writeFileSync(file, html);
-  policies.add(meta[0].match(/content="([^"]*)"/)[1].replace(/\s+/g, ' ').trim());
+  policies.add(
+    meta[0]
+      .match(/content="([^"]*)"/)[1]
+      .replace(/\s+/g, ' ')
+      .trim(),
+  );
 
   const gz = gzipSync(html, { level: 9 }).length;
   const rel = file.slice(dist.length);

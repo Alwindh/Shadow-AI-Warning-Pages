@@ -2,12 +2,12 @@
 
 `npm run build` creates `dist/` with one `index.html` per profile. Serve it as static files.
 
-| Host | Config |
-| --- | --- |
-| Azure Static Web Apps | Copy `deploy/azure-static-web-apps/staticwebapp.config.json` into `dist/`. |
-| IIS | Copy `deploy/iis/web.config` into `dist/`. |
-| nginx | See `deploy/nginx/nginx.conf`. |
-| Azure Storage static website, S3, a CDN | Upload `dist/` and set `Cache-Control` as below. |
+| Host                                    | Config                                                                     |
+| --------------------------------------- | -------------------------------------------------------------------------- |
+| Azure Static Web Apps                   | Copy `deploy/azure-static-web-apps/staticwebapp.config.json` into `dist/`. |
+| IIS                                     | Copy `deploy/iis/web.config` into `dist/`.                                 |
+| nginx                                   | See `deploy/nginx/nginx.conf`.                                             |
+| Azure Storage static website, S3, a CDN | Upload `dist/` and set `Cache-Control` as below.                           |
 
 ## Caching
 

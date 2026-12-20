@@ -5,12 +5,15 @@ import { clientBundle } from '../build/client-bundle';
 import { pageStyles } from '../build/styles';
 import { ui, format } from '../i18n/ui';
 import Icon from './Icons.astro';
+import ReasonIcon from './ReasonIcon.astro';
 
 interface Props {
   id: string;
   profile: Profile;
+  /** Set for the /warn/ and /block/ paths: the mode is fixed by the URL path. */
+  pathMode?: Mode;
 }
-const { id, profile } = Astro.props;
+const { id, profile, pathMode } = Astro.props;
 const cfg = siteConfig;
 const alternative = profile.alternative ?? cfg.alternative;
 const readMoreUrl = profile.readMore?.url ?? cfg.readMore.url;
@@ -34,15 +37,16 @@ Astro.csp?.insertDirective(`connect-src ${logOrigin || "'none'"}`);
 const logo = logoSvg();
 const def = cfg.defaultLocale;
 ---
+
 <!doctype html>
-<html lang={def} data-profile={id} data-default-mode={profile.defaultMode}>
+<html lang={def} data-profile={id} data-default-mode={profile.defaultMode} data-path-mode={pathMode} data-mode={pathMode}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
     <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
-    <title>{title(def, profile.defaultMode)}</title>
+    <title>{title(def, pathMode ?? profile.defaultMode)}</title>
     <link rel="icon" href="data:," />
     <style is:inline set:html={styles.css}></style>
     <script is:inline set:html={script.code}></script>
@@ -59,40 +63,108 @@ const def = cfg.defaultLocale;
           <section data-locale={l} lang={l} data-title-warn={title(l, 'warn')} data-title-block={title(l, 'block')}>
             {modes.map((m) => (
               <div class={`only-${m}`}>
-                <p class="badge"><Icon kind={m} />{t(l).label[m]}</p>
+                <p class="badge">
+                  <Icon kind={m} />
+                  {t(l).label[m]}
+                </p>
                 <h1>{text.heading[m]}</h1>
               </div>
             ))}
-            <p class="site if-site">{t(l).youTried}: <strong data-slot="site"></strong></p>
+            <p class="site if-site">
+              {t(l).youTried}: <strong data-slot="site"></strong>
+            </p>
             {modes.map((m) => (
               <div class={`only-${m}`}>
-                {text.body[m].map((para) => <p>{format(para, vars)}</p>)}
+                {text.body[m].map((para) => (
+                  <p>{format(para, vars)}</p>
+                ))}
               </div>
             ))}
+            {text.reasons.length > 0 && (
+              <div class="reasons">
+                <h2>{t(l).whyTitle}</h2>
+                <ul>
+                  {text.reasons.map((r) => (
+                    <li>
+                      <ReasonIcon kind={r.icon} />
+                      <div>
+                        <strong>{format(r.title, vars)}</strong> <span>{format(r.text, vars)}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
             <div class="actions">
-              <a class="btn btn-primary" href={alternative.url} data-track="alternative">{format(t(l).useAlternative, vars)}</a>
+              <a class="btn btn-primary" href={alternative.url} data-track="alternative">
+                {format(t(l).useAlternative, vars)}
+              </a>
               <div class="continue only-warn if-continue">
                 {cfg.requireAcknowledgement && (
-                  <label class="ack"><input type="checkbox" data-ack />{t(l).acknowledge}</label>
+                  <label class="ack">
+                    <input type="checkbox" data-ack />
+                    {t(l).acknowledge}
+                  </label>
                 )}
-                <a class="btn btn-secondary" href="#" data-continue data-track="continue">{t(l).continue}</a>
+                <a
+                  class="btn btn-secondary"
+                  href="#"
+                  data-continue
+                  data-track="continue"
+                  data-busy-label={t(l).continuing}
+                  data-busy-label-site={t(l).continuingTo}
+                >
+                  {t(l).continue}
+                </a>
                 <p class="note">{t(l).continueNote}</p>
               </div>
             </div>
             {(readMoreUrl || supportHref) && (
               <ul class="links">
-                {readMoreUrl && <li><a href={readMoreUrl} data-track="read_more">{t(l).readMore}</a></li>}
-                {supportHref && <li>{t(l).help} <a href={supportHref}>{t(l).contactSupport}</a></li>}
+                {readMoreUrl && (
+                  <li>
+                    <a href={readMoreUrl} data-track="read_more">
+                      {t(l).readMore}
+                    </a>
+                  </li>
+                )}
+                {supportHref && (
+                  <li>
+                    {t(l).help} <a href={supportHref}>{t(l).contactSupport}</a>
+                  </li>
+                )}
               </ul>
             )}
             <details>
               <summary>{t(l).details}</summary>
               <dl>
-                <dt class="if-site">Website</dt><dd class="if-site" data-slot="site"></dd>
-                <dt data-if="category" hidden>{t(l).category}</dt><dd data-if="category" data-slot="category" hidden></dd>
-                <dt data-if="rule" hidden>{t(l).rule}</dt><dd data-if="rule" data-slot="rule" hidden></dd>
-                <dt>{t(l).time}</dt><dd data-slot="time"></dd>
+                <dt class="if-site">Website</dt>
+                <dd class="if-site" data-slot="site"></dd>
+                <dt data-if="category" hidden>
+                  {t(l).category}
+                </dt>
+                <dd data-if="category" data-slot="category" hidden></dd>
+                <dt data-if="rule" hidden>
+                  {t(l).rule}
+                </dt>
+                <dd data-if="rule" data-slot="rule" hidden></dd>
+                <dt>{t(l).time}</dt>
+                <dd data-slot="time"></dd>
+                <dt>{t(l).page}</dt>
+                <dd data-slot="page"></dd>
               </dl>
+              <p class="copy if-js">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-small"
+                  data-copy
+                  data-copied={t(l).copied}
+                  data-copy-failed={t(l).copyFailed}
+                >
+                  {t(l).copyDetails}
+                </button>
+                <span role="status" data-copy-status></span>
+              </p>
             </details>
           </section>
         );

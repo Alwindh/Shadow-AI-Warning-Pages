@@ -53,6 +53,72 @@ test.describe('language', () => {
   });
 });
 
+test.describe('mode paths', () => {
+  test('/warn/ is a warning without any parameters', async ({ page }) => {
+    await page.goto('/warn/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This AI tool is not approved');
+  });
+  test('/block/ blocks even when the gateway says caution', async ({ page }) => {
+    await page.goto(`/block/?action=caution&${ZS}`);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This AI tool is blocked');
+  });
+  test('/data-upload/block/ uses the profile texts', async ({ page }) => {
+    await page.goto('/data-upload/block/');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Uploading to this AI tool is blocked');
+  });
+  test.describe('without JavaScript', () => {
+    test.use({ javaScriptEnabled: false });
+    test('/warn/ still shows the warning', async ({ page }) => {
+      await page.goto('/warn/');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText('This AI tool is not approved');
+    });
+  });
+});
+
+test('shows the reasons list', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { level: 2, name: 'Why this matters' })).toBeVisible();
+  await expect(page.locator('.reasons li:visible')).toHaveCount(4);
+  await expect(page.getByText('Privacy (GDPR)')).toBeVisible();
+});
+
+test.describe('continue anyway', () => {
+  test('needs the acknowledgement, then shows "Continuing to …"', async ({ page }) => {
+    await page.goto(`/?mode=warn&${ZS}`);
+    // Keep the page here so the button state can be checked.
+    await page.evaluate(() => document.addEventListener('click', (e) => (e.target as Element).closest('a') && e.preventDefault(), true));
+    const cont = page.locator('a[data-continue]:visible');
+    await expect(cont).toHaveAttribute('aria-disabled', 'true');
+    await cont.click({ force: true });
+    await expect(cont).toHaveText('Continue anyway');
+    await expect(page.getByLabel('I understand the risks and the AI policy')).toBeFocused();
+    await page.getByLabel('I understand the risks and the AI policy').check();
+    await expect(cont).toHaveAttribute('aria-disabled', 'false');
+    await cont.click();
+    await expect(cont).toHaveText('Continuing to chatgpt.com…');
+  });
+});
+
+test.describe('details', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+  test('time is day-month-year, 24-hour', async ({ page }) => {
+    await page.goto(`/?${ZS}`);
+    await page.locator('summary:visible').click();
+    await expect(page.locator('dd[data-slot="time"]:visible')).toHaveText(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2}:\d{2}/);
+  });
+  test('copy details puts a summary on the clipboard', async ({ page, browserName }) => {
+    test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only in Playwright');
+    await page.goto(`/?mode=warn&${ZS}`);
+    await page.locator('summary:visible').click();
+    await page.getByRole('button', { name: 'Copy details' }).click();
+    await expect(page.getByRole('status')).toHaveText(/Details copied/);
+    const text = await page.evaluate(() => navigator.clipboard.readText());
+    expect(text).toContain('Website: chatgpt.com');
+    expect(text).toContain('Rule: 42');
+    expect(text).toContain('Page: default (warn)');
+  });
+});
+
 test('parameters are shown as text, never as HTML', async ({ page }) => {
   const evil = encodeURIComponent('<img src=x onerror=alert(1)>');
   let dialog = false;

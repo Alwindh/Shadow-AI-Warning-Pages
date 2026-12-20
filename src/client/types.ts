@@ -36,9 +36,7 @@ export interface Logger {
 export interface RuntimeConfig {
   locales: string[];
   defaultLocale: string;
-  vendor:
-    | { name: 'zscaler'; gateway: string }
-    | { name: 'generic'; continueHosts: string[] };
+  vendor: { name: 'zscaler'; gateway: string } | { name: 'generic'; continueHosts: string[] };
   requireAcknowledgement: boolean;
   logging: {
     provider: 'none' | 'appinsights' | 'http';

@@ -45,7 +45,7 @@ const config: SiteConfigInput = {
   vendor: { name: 'zscaler', gateway: 'gateway.zscalertwo.net' },
   // vendor: { name: 'generic', continueHosts: ['proxy.example.com'] },
 
-  requireAcknowledgement: false,
+  requireAcknowledgement: true,
 
   logging: {
     provider: 'none',

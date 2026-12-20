@@ -9,7 +9,10 @@ export function runtimeConfig(cfg: SiteConfig): RuntimeConfig {
   return {
     locales: cfg.locales,
     defaultLocale: cfg.defaultLocale,
-    vendor: cfg.vendor.name === 'zscaler' ? { name: 'zscaler', gateway: cfg.vendor.gateway } : { name: 'generic', continueHosts: cfg.vendor.continueHosts },
+    vendor:
+      cfg.vendor.name === 'zscaler'
+        ? { name: 'zscaler', gateway: cfg.vendor.gateway }
+        : { name: 'generic', continueHosts: cfg.vendor.continueHosts },
     requireAcknowledgement: cfg.requireAcknowledgement,
     logging: {
       provider: cfg.logging.provider,

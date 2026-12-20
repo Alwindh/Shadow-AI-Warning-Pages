@@ -10,7 +10,13 @@ export function send(url: string, body: string): void {
     /* fall through */
   }
   try {
-    void fetch(url, { method: 'POST', body, keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=UTF-8' } }).catch(() => undefined);
+    void fetch(url, {
+      method: 'POST',
+      body,
+      keepalive: true,
+      credentials: 'omit',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+    }).catch(() => undefined);
   } catch {
     /* logging must never break the page */
   }

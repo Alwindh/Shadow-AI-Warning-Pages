@@ -1,7 +1,10 @@
 import { z } from 'astro/zod';
 
 const hexColor = z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex colour such as #C2410C');
-const httpsUrl = z.string().url().refine((u) => u.startsWith('https://'), 'Must be an https:// URL');
+const httpsUrl = z
+  .string()
+  .url()
+  .refine((u) => u.startsWith('https://'), 'Must be an https:// URL');
 /** A URL, or an empty string to leave the link out. */
 const optionalUrl = z.union([httpsUrl, z.literal('')]);
 
@@ -73,7 +76,7 @@ export const siteConfigSchema = z.object({
   ]),
 
   /** Warn mode: user must tick "I understand" before the continue button works. */
-  requireAcknowledgement: z.boolean().default(false),
+  requireAcknowledgement: z.boolean().default(true),
 
   logging: z
     .object({
@@ -106,6 +109,17 @@ const textBlock = z.object({
   heading: z.object({ warn: z.string(), block: z.string() }),
   /** Paragraphs. {alternative} is replaced with the alternative's name, {site} with the blocked host. */
   body: z.object({ warn: z.array(z.string()).min(1), block: z.array(z.string()).min(1) }),
+  /** Short reasons shown as a list under "Why this matters", for both modes. Keep it to 3 or 4. */
+  reasons: z
+    .array(
+      z.object({
+        icon: z.enum(['data', 'privacy', 'legal', 'accuracy', 'security']),
+        title: z.string().min(1),
+        text: z.string().min(1),
+      }),
+    )
+    .max(5)
+    .default([]),
 });
 
 export const profileSchema = z.object({
