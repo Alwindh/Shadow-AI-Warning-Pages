@@ -272,6 +272,8 @@ input:focus-visible {
 .links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
+  text-align: center;
   gap: 0.25rem 1.5rem;
   padding: 0;
   margin: 1rem 0 0;
