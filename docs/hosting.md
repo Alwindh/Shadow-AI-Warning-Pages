@@ -21,4 +21,4 @@ The page carries its own Content-Security-Policy in a `<meta>` tag, with hashes 
 
 ## Several organisations
 
-Build once per organisation with its own `site.config.ts`, `profiles/` and `brand/`, for example from a fork or a CI matrix that copies those in before `npm run build`. Use `SAW_BASE=/contoso/` to host under a sub-path.
+Build once per organisation with its own `site.config.ts`, `profiles/` and `brand/`, for example from a fork or a CI matrix that copies those in before `npm run build`. Use `SAW_BASE=/your-company/` to host under a sub-path.

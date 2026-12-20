@@ -5,6 +5,7 @@
   "description": "Fast, brandable warning and block pages for unapproved (shadow) AI tools, for Zscaler and other web gateways.",
   "type": "module",
   "license": "MIT",
+  "author": "Alwin den Herder",
   "engines": {
     "node": ">=22"
   },

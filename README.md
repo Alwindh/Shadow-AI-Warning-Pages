@@ -4,7 +4,7 @@ Fast, brandable pages that tell employees an AI tool is **not approved** (warnin
 
 - **Fast and robust at scale.** Each page is one static HTML file of about 5 KB compressed, with the CSS and script inlined. One request per view, no frameworks or fonts at runtime, cacheable everywhere. Without JavaScript it still shows a correct block page.
 - **Block and warn from one page.** The mode comes from the URL (`?mode=warn`, or Zscaler's `action=caution`), from a fixed path (`/warn/`, `/block/`) or from the page's default.
-- **Clear and calm.** Each page explains why in a short list (data leaving the company, privacy, legal, reliability). In warn mode, users tick "I understand the risks" before continuing, with no timers.
+- **Clear and calm.** Each page explains why in a short list: data confidentiality, privacy and GDPR, intellectual property, and accuracy. In warn mode, users tick "I understand the risks" before continuing, with no timers.
 - **Brandable.** Organisation name, logo, colours (light and dark), links and texts live in `site.config.ts` and `profiles/*.yaml`.
 - **Different pages for different cases.** Each file in `profiles/` becomes its own page, such as `/` for unapproved AI tools and `/data-upload/` for uploads.
 - **Accessible.** Built for WCAG 2.2 AA: the build checks colour contrast, and the tests run axe and check reflow at 320 px, 200% text size, keyboard use, dark mode and Windows high contrast. It respects the user's font size, uses no colour-only meaning and has large touch targets.
@@ -12,6 +12,8 @@ Fast, brandable pages that tell employees an AI tool is **not approved** (warnin
 - **English.** More languages can be added later in `src/i18n/ui.ts` and the profiles.
 
 ## Quick start
+
+Requires Node.js 22 or later.
 
 ```bash
 npm ci
@@ -32,7 +34,7 @@ Try these in the browser:
 
 ## Configure
 
-1. **`site.config.ts`**: organisation, logo, colours, approved alternative, "read more" link, support contact, gateway (`vendor`), logging. The build fails with a clear message if something is invalid or a colour pair is not readable.
+1. **`site.config.ts`**: organisation, logo, colours, approved alternative, "read more" link, optional support link, gateway (`vendor`), logging. The build fails with a clear message if something is invalid or a colour pair is not readable.
 2. **`profiles/*.yaml`**: the texts and reasons per kind of page and per mode. `default.yaml` is served at `/`, `/warn/` and `/block/`, and any other file at `/<file name>/` (plus `warn/` and `block/` under it). `{alternative}` and `{organisation}` are filled in automatically.
 3. **Logo (optional)**: put a small SVG in `brand/` and set `brand.logo`. It is inlined, so keep it under about 2 KB. Without a logo the page has no header.
 
@@ -65,4 +67,4 @@ CI runs lint, typecheck, unit tests, the build and browser tests (Chromium, Fire
 
 ## License
 
-MIT
+[MIT](LICENSE). You may use, change and redistribute it, including inside your company, as long as the license notice is kept.
