@@ -34,7 +34,7 @@ Try these in the browser:
 
 ## Configure
 
-1. **`site.config.ts`**: organisation, logo, colours, approved alternative, "read more" link, optional support link, gateway (`vendor`), logging. The build fails with a clear message if something is invalid or a colour pair is not readable.
+1. **`site.config.ts`**: organisation, logo, colours, approved alternative, "read more" link, "request a review" link (block pages), optional support link, gateway (`vendor`), logging. The build fails with a clear message if something is invalid or a colour pair is not readable.
 2. **`profiles/*.yaml`**: the texts and reasons per kind of page and per mode. `default.yaml` is served at `/`, `/warn/` and `/block/`, and any other file at `/<file name>/` (plus `warn/` and `block/` under it). `{alternative}` and `{organisation}` are filled in automatically.
 3. **Logo (optional)**: put a small SVG in `brand/` and set `brand.logo`. It is inlined, so keep it under about 2 KB. Without a logo the page has no header.
 
