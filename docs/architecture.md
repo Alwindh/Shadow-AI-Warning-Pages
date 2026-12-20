@@ -15,7 +15,7 @@ Each page is **one HTML file** of about 5 KB gzip, with the CSS and a 4 KB scrip
 | Logging | The browser sends one small request per event straight to Application Insights (or another endpoint) with `sendBeacon`. It never delays the page, and a logging outage can't break it. |
 | Different warnings for different cases | One YAML file per profile in `profiles/`, each built to its own URL. Point different gateway rules at different URLs. |
 | Different branding per organisation | `site.config.ts` and `brand/`. Build once per organisation, for example in a CI matrix. |
-| Languages | All languages are in the HTML. The script picks one from `?lang=` or the browser, and CSS hides the others. |
+| Languages | English only for now. If languages are added, all of them go in the HTML, the script picks one from `?lang=` or the browser, and CSS hides the others. |
 
 If a later need truly requires a server (for example, signed continue tokens), the same Astro project can add a server endpoint without changing the pages.
 

@@ -31,7 +31,7 @@ const config: SiteConfigInput = {
     },
   },
 
-  locales: ['nl', 'en'],
+  locales: ['en'],
   defaultLocale: 'en',
 
   alternative: {

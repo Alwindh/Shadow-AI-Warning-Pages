@@ -5,7 +5,8 @@ const httpsUrl = z.string().url().refine((u) => u.startsWith('https://'), 'Must 
 /** A URL, or an empty string to leave the link out. */
 const optionalUrl = z.union([httpsUrl, z.literal('')]);
 
-export const localeSchema = z.enum(['en', 'nl']);
+/** Supported languages. To add one, add it here, to src/i18n/ui.ts and to each profile. */
+export const localeSchema = z.enum(['en']);
 export type Locale = z.infer<typeof localeSchema>;
 
 export const modeSchema = z.enum(['warn', 'block']);

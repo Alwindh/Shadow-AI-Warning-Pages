@@ -8,7 +8,7 @@ Fast, brandable pages that tell employees an AI tool is **not approved** (warnin
 - **Different pages for different cases.** Each file in `profiles/` becomes its own page, such as `/` for unapproved AI tools and `/data-upload/` for uploads.
 - **Accessible.** Built for WCAG 2.2 AA: the build checks colour contrast, and the tests run axe and check reflow at 320 px, 200% text size, keyboard use, dark mode and Windows high contrast. It respects the user's font size, uses no colour-only meaning and has large touch targets.
 - **Optional logging.** Azure Application Insights, any HTTPS endpoint, or none. No personal data by default.
-- **Dutch and English**, chosen from the browser language or `?lang=`.
+- **English.** More languages can be added later in `src/i18n/ui.ts` and the profiles.
 
 ## Quick start
 
@@ -25,7 +25,7 @@ Try these in the browser:
 | --- | --- |
 | `/?url=https://chatgpt.com` | Block page |
 | `/?mode=warn&url=https://chatgpt.com&zsq=abczsq1` | Warning with "Continue anyway" |
-| `/?mode=warn&lang=nl` | Dutch warning, no continue (nothing to continue to) |
+| `/?mode=warn` | Warning without continue (nothing to continue to) |
 | `/data-upload/?url=https://grok.com` | Upload profile (defaults to warn) |
 
 ## Configure
@@ -39,7 +39,6 @@ Try these in the browser:
 | Parameter | Meaning |
 | --- | --- |
 | `mode` | `warn` or `block`. Overrides everything else. |
-| `lang` | `nl` or `en`. Otherwise the browser language is used. |
 | `url` | The site the user tried to open. Only its host name is shown. |
 | Zscaler: `cat`, `rule`, `action`, `zsq`, `user`, ... | See [docs/zscaler.md](docs/zscaler.md). |
 | Generic: `category`, `rule`, `continue` | See [docs/gateways.md](docs/gateways.md). |

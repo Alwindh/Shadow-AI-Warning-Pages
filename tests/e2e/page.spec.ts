@@ -45,15 +45,11 @@ test.describe('modes', () => {
 
 test.describe('language', () => {
   test.use({ locale: 'nl-NL' });
-  test('Dutch from the browser language', async ({ page }) => {
-    await page.goto(`/?mode=warn&${ZS}`);
-    await expect(page.locator('html')).toHaveAttribute('lang', 'nl');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Deze AI-tool is niet goedgekeurd');
-    await expect(page).toHaveTitle(/^Waarschuwing:/);
-  });
-  test('?lang= overrides', async ({ page }) => {
-    await page.goto('/?lang=en');
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This AI tool is blocked');
+  test('English for every browser language', async ({ page }) => {
+    await page.goto(`/?mode=warn&lang=nl&${ZS}`);
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This AI tool is not approved');
+    await expect(page).toHaveTitle(/^Warning:/);
   });
 });
 
