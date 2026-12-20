@@ -8,7 +8,8 @@ import type { SiteConfigInput } from './src/config/schema';
 const config: SiteConfigInput = {
   brand: {
     organisation: 'Contoso',
-    logo: 'brand/logo.svg',
+    // Optional SVG logo, e.g. 'brand/logo.svg'. When set, a header with logo and organisation name is shown.
+    logo: '',
     light: {
       background: '#F3F4F6',
       surface: '#FFFFFF',

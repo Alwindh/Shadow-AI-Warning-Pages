@@ -37,7 +37,7 @@ If a later need truly requires a server (for example, signed continue tokens), t
 ```
 site.config.ts         branding, links, gateway, logging
 profiles/*.yaml        texts per page type
-brand/logo.svg
+brand/                 optional logo
 src/client/            runs in the browser: adapters/, loggers/, main.ts
 src/components/        the page template
 src/config/            config schema, validation, contrast check

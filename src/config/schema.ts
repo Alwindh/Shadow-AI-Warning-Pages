@@ -35,7 +35,7 @@ export const siteConfigSchema = z.object({
   brand: z.object({
     /** Shown in the header and page title. */
     organisation: z.string().min(1),
-    /** Path to an SVG logo, relative to the project root. It is inlined, so keep it small. Empty for none. */
+    /** Path to an SVG logo, relative to the project root. It is inlined, so keep it small. Empty: no header. */
     logo: z.string().default(''),
     light: paletteSchema,
     dark: paletteSchema,

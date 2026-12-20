@@ -53,10 +53,12 @@ const def = cfg.defaultLocale;
   </head>
   <body>
     <main>
-      <p class="org">
-        <Fragment set:html={logo} />
-        <span>{cfg.brand.organisation}</span>
-      </p>
+      {logo && (
+        <p class="org">
+          <Fragment set:html={logo} />
+          <span>{cfg.brand.organisation}</span>
+        </p>
+      )}
       {cfg.locales.map((l) => {
         const text = profile.text[l]!;
         return (
