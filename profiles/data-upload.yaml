@@ -15,10 +15,10 @@ text:
     reasons:
       - icon: data
         title: Data confidentiality
-        text: Uploaded files may be stored by the provider and used to train its models.
+        text: Uploaded files may be stored and repurposed by the provider.
       - icon: security
         title: Confidential business information
         text: Contracts, plans and customer files must stay within approved company systems.
       - icon: privacy
         title: Privacy and GDPR
-        text: Files containing personal data may only be processed in approved, contracted services.
+        text: Files containing personal data may only be shared with services {organisation} has approved.

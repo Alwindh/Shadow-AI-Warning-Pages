@@ -17,13 +17,13 @@ text:
     reasons:
       - icon: data
         title: Data confidentiality
-        text: Information you enter may be stored by the provider and used to train its models.
+        text: Information you enter may be stored and repurposed by the provider.
       - icon: privacy
         title: Privacy and GDPR
-        text: Personal data may only be processed in approved, contracted services.
+        text: Personal data may only be shared with services {organisation} has approved.
       - icon: legal
         title: Intellectual property
-        text: Provider terms may claim rights to your input, and output may infringe third-party rights.
+        text: Company work you enter may be reused by the provider as it sees fit.
       - icon: accuracy
         title: Accuracy and accountability
-        text: Generated output can be incorrect. You remain responsible for the work you deliver.
+        text: Output may be incorrect, and you remain responsible for the work you deliver.
