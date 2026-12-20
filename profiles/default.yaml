@@ -1,6 +1,7 @@
 # The default page, served at the site root (and at /warn/ and /block/).
 # Make a copy of this file to add another kind of page; it is served at /<file name>/.
-# {alternative} is replaced with the approved tool's name, {organisation} with the organisation name.
+# {alternative} is replaced with the approved tool's name, {organisation} with brand.organisation (default "the company").
+# Use {organisation} only inside a sentence, never at its start.
 defaultMode: block
 text:
   en:
@@ -9,9 +10,9 @@ text:
       block: This AI tool is blocked
     body:
       warn:
-        - '{organisation} has not approved this AI tool for work. Use {alternative} instead: it is approved and keeps your data within {organisation}.'
+        - 'This AI tool has not been approved for work use. Use {alternative} instead: it is approved and keeps your data within {organisation}.'
       block:
-        - '{organisation} does not allow this AI tool for work. Use {alternative} instead: it is approved and keeps your data within {organisation}.'
+        - 'This AI tool is not allowed for work use. Use {alternative} instead: it is approved and keeps your data within {organisation}.'
     # icon: data, privacy, legal, accuracy or security. Keep each text to one short sentence.
     reasons:
       - icon: data

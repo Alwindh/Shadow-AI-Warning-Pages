@@ -7,7 +7,8 @@ import type { SiteConfigInput } from './src/config/schema';
  */
 const config: SiteConfigInput = {
   brand: {
-    organisation: 'Contoso',
+    // Used inside sentences, e.g. "keeps your data within the company". Use a name like 'Acme' or keep 'the company'.
+    organisation: 'the company',
     // Optional SVG logo, e.g. 'brand/logo.svg'. When set, a header with logo and organisation name is shown.
     logo: '',
     light: {
