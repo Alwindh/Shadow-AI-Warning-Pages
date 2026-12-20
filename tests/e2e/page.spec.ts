@@ -100,17 +100,21 @@ test.describe('continue anyway', () => {
 });
 
 test.describe('details', () => {
-  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
   test('time is day-month-year, 24-hour', async ({ page }) => {
     await page.goto(`/?${ZS}`);
     await page.locator('summary:visible').click();
     await expect(page.locator('dd[data-slot="time"]:visible')).toHaveText(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2}:\d{2}/);
   });
-  test('copy details puts a summary on the clipboard', async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'clipboard permissions are Chromium-only in Playwright');
+
+  test('copy details puts a summary on the clipboard', async ({ page, context, browserName }) => {
+    // Clipboard permissions can only be granted in Chromium; elsewhere just check the user gets feedback.
+    const canRead = browserName === 'chromium';
+    if (canRead) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto(`/?mode=warn&${ZS}`);
     await page.locator('summary:visible').click();
     await page.getByRole('button', { name: 'Copy details' }).click();
+    await expect(page.getByRole('status')).toHaveText(/Details copied|Copying did not work/);
+    if (!canRead) return;
     await expect(page.getByRole('status')).toHaveText(/Details copied/);
     const text = await page.evaluate(() => navigator.clipboard.readText());
     expect(text).toContain('Website: chatgpt.com');
