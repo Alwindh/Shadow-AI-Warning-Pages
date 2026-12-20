@@ -11,6 +11,12 @@ Fast, brandable pages that tell employees an AI tool is **not approved** (warnin
 - **Optional logging.** Azure Application Insights, any HTTPS endpoint, or none. No personal data by default.
 - **English.** More languages can be added later in `src/i18n/ui.ts` and the profiles.
 
+## Screenshots
+
+| Warning (orange, user may continue)        | Block (red, no way to continue)           |
+| ------------------------------------------ | ----------------------------------------- |
+| ![Warning page](docs/screenshots/warn.png) | ![Block page](docs/screenshots/block.png) |
+
 ## Quick start
 
 Requires Node.js 22 or later.
