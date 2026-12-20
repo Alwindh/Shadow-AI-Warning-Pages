@@ -1,0 +1,11 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import WarningPage from '../components/WarningPage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('profiles');
+  return entries.filter((e) => e.id !== 'default').map((entry) => ({ params: { profile: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: CollectionEntry<'profiles'> };
+---
+<WarningPage id={entry.id} profile={entry.data} />

@@ -1,0 +1,27 @@
+# The default page, served at the site root.
+# Make a copy of this file to add another kind of page; it is served at /<file name>/.
+# {alternative} is replaced with the approved tool's name, {organisation} with the organisation name.
+defaultMode: block
+text:
+  en:
+    heading:
+      warn: This AI tool is not approved
+      block: This AI tool is blocked
+    body:
+      warn:
+        - "{organisation} has not approved this AI tool. Information you enter may be stored, used to train AI models or shared outside the company."
+        - Use {alternative} instead. It is approved, secure and keeps your data within {organisation}.
+      block:
+        - "{organisation} does not allow this AI tool, because information you enter may be stored, used to train AI models or shared outside the company."
+        - Use {alternative} instead. It is approved, secure and keeps your data within {organisation}.
+  nl:
+    heading:
+      warn: Deze AI-tool is niet goedgekeurd
+      block: Deze AI-tool is geblokkeerd
+    body:
+      warn:
+        - "{organisation} heeft deze AI-tool niet goedgekeurd. Wat je invoert kan worden opgeslagen, gebruikt om AI-modellen te trainen of buiten het bedrijf worden gedeeld."
+        - Gebruik in plaats daarvan {alternative}. Die is goedgekeurd, veilig en houdt je gegevens binnen {organisation}.
+      block:
+        - "{organisation} staat deze AI-tool niet toe, omdat wat je invoert kan worden opgeslagen, gebruikt om AI-modellen te trainen of buiten het bedrijf worden gedeeld."
+        - Gebruik in plaats daarvan {alternative}. Die is goedgekeurd, veilig en houdt je gegevens binnen {organisation}.

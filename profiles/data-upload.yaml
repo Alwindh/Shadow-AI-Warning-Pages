@@ -1,0 +1,27 @@
+# Example of a second kind of page: uploading files or pasting data into an AI tool.
+# Served at /data-upload/. Point a separate gateway rule (e.g. Zscaler Cloud App Control
+# "upload" or a DLP rule) at this URL.
+defaultMode: warn
+text:
+  en:
+    heading:
+      warn: Careful with uploading to AI tools
+      block: Uploading to this AI tool is blocked
+    body:
+      warn:
+        - Files and text you upload to this AI tool leave {organisation}. They may be stored or used to train AI models.
+        - To work with company documents, use {alternative}.
+      block:
+        - Uploading files or company data to this AI tool is not allowed, because the data would leave {organisation}.
+        - To work with company documents, use {alternative}.
+  nl:
+    heading:
+      warn: Let op met uploaden naar AI-tools
+      block: Uploaden naar deze AI-tool is geblokkeerd
+    body:
+      warn:
+        - Bestanden en tekst die je naar deze AI-tool uploadt, verlaten {organisation}. Ze kunnen worden opgeslagen of gebruikt om AI-modellen te trainen.
+        - Gebruik {alternative} om met bedrijfsdocumenten te werken.
+      block:
+        - Bestanden of bedrijfsgegevens uploaden naar deze AI-tool is niet toegestaan, omdat de gegevens dan {organisation} verlaten.
+        - Gebruik {alternative} om met bedrijfsdocumenten te werken.

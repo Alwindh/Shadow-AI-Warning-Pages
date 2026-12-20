@@ -1,0 +1,102 @@
+---
+import type { Locale, Mode, Profile } from '../config/schema';
+import { siteConfig, logoSvg, loggingOrigin } from '../config/load';
+import { clientBundle } from '../build/client-bundle';
+import { pageStyles } from '../build/styles';
+import { ui, format } from '../i18n/ui';
+import Icon from './Icons.astro';
+
+interface Props {
+  id: string;
+  profile: Profile;
+}
+const { id, profile } = Astro.props;
+const cfg = siteConfig;
+const alternative = profile.alternative ?? cfg.alternative;
+const readMoreUrl = profile.readMore?.url ?? cfg.readMore.url;
+const supportHref = cfg.support.url || (cfg.support.email ? `mailto:${cfg.support.email}` : '');
+const modes: Mode[] = ['block', 'warn'];
+
+const missing = cfg.locales.filter((l) => !profile.text[l]);
+if (missing.length) throw new Error(`profiles/${id}.yaml has no text for: ${missing.join(', ')}`);
+
+const vars = { alternative: alternative.name, organisation: cfg.brand.organisation };
+const t = (l: Locale) => ui[l];
+const title = (l: Locale, m: Mode) => `${t(l).label[m]}: ${profile.text[l]!.heading[m]} | ${cfg.brand.organisation}`;
+
+const script = await clientBundle(cfg);
+const styles = await pageStyles(cfg);
+Astro.csp?.insertScriptHash(script.hash);
+Astro.csp?.insertStyleHash(styles.hash);
+const logOrigin = loggingOrigin(cfg);
+Astro.csp?.insertDirective(`connect-src ${logOrigin || "'none'"}`);
+
+const logo = logoSvg();
+const def = cfg.defaultLocale;
+---
+<!doctype html>
+<html lang={def} data-profile={id} data-default-mode={profile.defaultMode}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title(def, profile.defaultMode)}</title>
+    <link rel="icon" href="data:," />
+    <style is:inline set:html={styles.css}></style>
+    <script is:inline set:html={script.code}></script>
+  </head>
+  <body>
+    <main>
+      <p class="org">
+        <Fragment set:html={logo} />
+        <span>{cfg.brand.organisation}</span>
+      </p>
+      {cfg.locales.map((l) => {
+        const text = profile.text[l]!;
+        return (
+          <section data-locale={l} lang={l} data-title-warn={title(l, 'warn')} data-title-block={title(l, 'block')}>
+            {modes.map((m) => (
+              <div class={`only-${m}`}>
+                <p class="badge"><Icon kind={m} />{t(l).label[m]}</p>
+                <h1>{text.heading[m]}</h1>
+              </div>
+            ))}
+            <p class="site if-site">{t(l).youTried}: <strong data-slot="site"></strong></p>
+            {modes.map((m) => (
+              <div class={`only-${m}`}>
+                {text.body[m].map((para) => <p>{format(para, vars)}</p>)}
+              </div>
+            ))}
+            <div class="actions">
+              <a class="btn btn-primary" href={alternative.url} data-track="alternative">{format(t(l).useAlternative, vars)}</a>
+              <div class="continue only-warn if-continue">
+                {cfg.requireAcknowledgement && (
+                  <label class="ack"><input type="checkbox" data-ack />{t(l).acknowledge}</label>
+                )}
+                <a class="btn btn-secondary" href="#" data-continue data-track="continue">{t(l).continue}</a>
+                <p class="note">{t(l).continueNote}</p>
+              </div>
+            </div>
+            {(readMoreUrl || supportHref) && (
+              <ul class="links">
+                {readMoreUrl && <li><a href={readMoreUrl} data-track="read_more">{t(l).readMore}</a></li>}
+                {supportHref && <li>{t(l).help} <a href={supportHref}>{t(l).contactSupport}</a></li>}
+              </ul>
+            )}
+            <details>
+              <summary>{t(l).details}</summary>
+              <dl>
+                <dt class="if-site">{l === 'nl' ? 'Website' : 'Website'}</dt><dd class="if-site" data-slot="site"></dd>
+                <dt data-if="category" hidden>{t(l).category}</dt><dd data-if="category" data-slot="category" hidden></dd>
+                <dt data-if="rule" hidden>{t(l).rule}</dt><dd data-if="rule" data-slot="rule" hidden></dd>
+                <dt>{t(l).time}</dt><dd data-slot="time"></dd>
+              </dl>
+            </details>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>
