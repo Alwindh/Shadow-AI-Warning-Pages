@@ -51,6 +51,11 @@ export const siteConfigSchema = z.object({
   }),
   /** "Read more" link to the AI policy, an intranet article, etc. Empty string hides it. */
   readMore: z.object({ url: optionalUrl }),
+  /**
+   * Block pages only: a quiet link for users who need a blocked tool for their work to ask IT for a
+   * review. The blocked site's host is added as `?site=` when known. Empty string hides it.
+   */
+  requestReview: z.object({ url: optionalUrl }).default({ url: '' }),
   /** Where users get help. Empty values are left out. */
   support: z.object({
     url: optionalUrl,

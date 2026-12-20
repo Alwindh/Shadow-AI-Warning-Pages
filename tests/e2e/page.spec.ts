@@ -165,6 +165,15 @@ test.describe('layout and accessibility', () => {
     await expect(page.getByRole('link', { name: 'Continue anyway' })).toBeVisible();
   });
 
+  test('block page has a quiet review link with the site, warn page does not', async ({ page }) => {
+    await page.goto(`/?url=https://chatgpt.com/c/123`);
+    const link = page.getByRole('link', { name: 'Request a review' });
+    await expect(link).toBeVisible();
+    expect(new URL((await link.getAttribute('href'))!).searchParams.get('site')).toBe('chatgpt.com');
+    await page.goto(`/?mode=warn&${ZS}`);
+    await expect(page.getByRole('link', { name: 'Request a review' })).toBeHidden();
+  });
+
   test('buttons are at least 44 px high (WCAG 2.5.5)', async ({ page }) => {
     await page.goto(`/?mode=warn&${ZS}`);
     for (const name of ['Go to Microsoft 365 Copilot', 'Continue anyway']) {

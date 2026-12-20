@@ -138,6 +138,14 @@ const def = cfg.defaultLocale;
                   </a>
                 </div>
               </div>
+              {cfg.requestReview.url && (
+                <p class="review only-block">
+                  {t(l).reviewPrompt}{' '}
+                  <a href={cfg.requestReview.url} data-review data-track="request_review">
+                    {t(l).requestReview}
+                  </a>
+                </p>
+              )}
             </div>
           </section>
         );

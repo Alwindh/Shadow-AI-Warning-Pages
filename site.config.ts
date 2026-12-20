@@ -42,6 +42,9 @@ const config: SiteConfigInput = {
   },
   // TODO: point to your AI policy or news post. An empty string hides the link.
   readMore: { url: 'https://intranet.example.com/ai-policy' },
+  // TODO: point to the form or ticket page where users ask IT to review a blocked tool.
+  // Shown quietly on block pages only. An empty string hides it.
+  requestReview: { url: 'https://intranet.example.com/request-ai-tool-review' },
   support: { url: '', email: '' },
 
   vendor: { name: 'zscaler', gateway: 'gateway.zscalertwo.net' },

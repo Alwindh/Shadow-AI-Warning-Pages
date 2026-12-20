@@ -12,6 +12,8 @@ export const ui = {
     readMore: 'Read the AI policy',
     help: 'Need help or think this is a mistake?',
     contactSupport: 'Contact the service desk',
+    reviewPrompt: 'Need this tool for your work?',
+    requestReview: 'Request a review',
     whyTitle: 'Why this tool is restricted',
     continuing: 'Continuing…',
     continuingTo: 'Continuing to {site}…',

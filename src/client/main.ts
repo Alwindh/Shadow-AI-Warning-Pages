@@ -95,6 +95,15 @@ function fill(
     if (ctx.continueUrl) a.href = ctx.continueUrl;
   });
 
+  // Tell the review form which site was blocked. Host only, never the full URL.
+  if (host) {
+    root.querySelectorAll<HTMLAnchorElement>('a[data-review]').forEach((a) => {
+      const u = new URL(a.href);
+      u.searchParams.set('site', host);
+      a.href = u.toString();
+    });
+  }
+
   if (cfg.requireAcknowledgement) {
     root.querySelectorAll<HTMLInputElement>('input[data-ack]').forEach((box) => {
       const link = box.closest('section[data-locale]')?.querySelector<HTMLAnchorElement>('a[data-continue]');
