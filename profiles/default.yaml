@@ -17,7 +17,7 @@ text:
     reasons:
       - icon: data
         title: Data confidentiality
-        text: Information you enter may be stored and repurposed by the provider.
+        text: Information you enter may be stored by the provider.
       - icon: privacy
         title: Privacy and GDPR
         text: Personal data may only be shared with services {organisation} has approved.
