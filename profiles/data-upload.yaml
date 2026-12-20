@@ -1,0 +1,24 @@
+# Example of a second kind of page: uploading files or pasting data into an AI tool.
+# Served at /data-upload/ (and /data-upload/warn/, /data-upload/block/). Point a separate gateway
+# rule (e.g. Zscaler Cloud App Control "upload" or a DLP rule) at this URL.
+defaultMode: warn
+text:
+  en:
+    heading:
+      warn: Careful with uploading to AI tools
+      block: Uploading to this AI tool is blocked
+    body:
+      warn:
+        - Files and text you upload to this AI tool leave {organisation}. To work with company documents, use {alternative}.
+      block:
+        - Uploading files or company data to this AI tool is not allowed. To work with company documents, use {alternative}.
+    reasons:
+      - icon: data
+        title: Data confidentiality
+        text: Uploaded files may be stored and repurposed by the provider.
+      - icon: security
+        title: Confidential business information
+        text: Contracts, plans and customer files must stay within approved company systems.
+      - icon: privacy
+        title: Privacy and GDPR
+        text: Files containing personal data may only be shared with services {organisation} has approved.

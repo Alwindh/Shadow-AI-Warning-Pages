@@ -1,0 +1,155 @@
+---
+import type { Locale, Mode, Profile } from '../config/schema';
+import { siteConfig, logoSvg, loggingOrigin } from '../config/load';
+import { clientBundle } from '../build/client-bundle';
+import { pageStyles } from '../build/styles';
+import { ui, format } from '../i18n/ui';
+import Icon from './Icons.astro';
+import ReasonIcon from './ReasonIcon.astro';
+
+interface Props {
+  id: string;
+  profile: Profile;
+  /** Set for the /warn/ and /block/ paths: the mode is fixed by the URL path. */
+  pathMode?: Mode;
+}
+const { id, profile, pathMode } = Astro.props;
+const cfg = siteConfig;
+const alternative = profile.alternative ?? cfg.alternative;
+const readMoreUrl = profile.readMore?.url ?? cfg.readMore.url;
+const supportHref = cfg.support.url || (cfg.support.email ? `mailto:${cfg.support.email}` : '');
+const modes: Mode[] = ['block', 'warn'];
+
+const missing = cfg.locales.filter((l) => !profile.text[l]);
+if (missing.length) throw new Error(`profiles/${id}.yaml has no text for: ${missing.join(', ')}`);
+
+const vars = { alternative: alternative.name, organisation: cfg.brand.organisation };
+const t = (l: Locale) => ui[l];
+const title = (l: Locale, m: Mode) => `${t(l).label[m]}: ${profile.text[l]!.heading[m]}`;
+
+const script = await clientBundle(cfg);
+const styles = await pageStyles(cfg);
+Astro.csp?.insertScriptHash(script.hash);
+Astro.csp?.insertStyleHash(styles.hash);
+const logOrigin = loggingOrigin(cfg);
+Astro.csp?.insertDirective(`connect-src ${logOrigin || "'none'"}`);
+
+const logo = logoSvg();
+const def = cfg.defaultLocale;
+---
+
+<!doctype html>
+<html lang={def} data-profile={id} data-default-mode={profile.defaultMode} data-path-mode={pathMode} data-mode={pathMode}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="light dark" />
+    <title>{title(def, pathMode ?? profile.defaultMode)}</title>
+    <link rel="icon" href="data:," />
+    <style is:inline set:html={styles.css}></style>
+    <script is:inline set:html={script.code}></script>
+  </head>
+  <body>
+    <main>
+      {logo && (
+        <p class="org">
+          <Fragment set:html={logo} />
+          <span>{cfg.brand.organisation}</span>
+        </p>
+      )}
+      {cfg.locales.map((l) => {
+        const text = profile.text[l]!;
+        return (
+          <section data-locale={l} lang={l} data-title-warn={title(l, 'warn')} data-title-block={title(l, 'block')}>
+            {modes.map((m) => (
+              <div class={`only-${m}`}>
+                <p class="badge">
+                  <Icon kind={m} />
+                  {t(l).label[m]}
+                </p>
+                <h1>{text.heading[m]}</h1>
+              </div>
+            ))}
+            <p class="site if-site">
+              {t(l).youTried}: <strong data-slot="site"></strong>
+            </p>
+            {modes.map((m) => (
+              <div class={`only-${m}`}>
+                {text.body[m].map((para) => (
+                  <p>{format(para, vars)}</p>
+                ))}
+              </div>
+            ))}
+            {text.reasons.length > 0 && (
+              <div class="reasons">
+                <h2>{t(l).whyTitle}</h2>
+                <ul>
+                  {text.reasons.map((r) => (
+                    <li>
+                      <ReasonIcon kind={r.icon} />
+                      <div>
+                        <strong>{format(r.title, vars)}</strong> <span>{format(r.text, vars)}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {(readMoreUrl || supportHref) && (
+              <ul class="links">
+                {readMoreUrl && (
+                  <li>
+                    <a href={readMoreUrl} data-track="read_more">
+                      {t(l).readMore}
+                    </a>
+                  </li>
+                )}
+                {supportHref && (
+                  <li>
+                    {t(l).help} <a href={supportHref}>{t(l).contactSupport}</a>
+                  </li>
+                )}
+              </ul>
+            )}
+            <div class="actions">
+              <a class="btn btn-primary" href={alternative.url} data-track="alternative">
+                {format(t(l).useAlternative, vars)}
+              </a>
+              <div class="continue only-warn if-continue">
+                <p class="note">{t(l).continueNote}</p>
+                <div class="continue-row">
+                  {cfg.requireAcknowledgement && (
+                    <label class="ack">
+                      <input type="checkbox" data-ack />
+                      {t(l).acknowledge}
+                    </label>
+                  )}
+                  <a
+                    class="btn btn-secondary"
+                    href="#"
+                    data-continue
+                    data-track="continue"
+                    data-busy-label={t(l).continuing}
+                    data-busy-label-site={t(l).continuingTo}
+                  >
+                    {t(l).continue}
+                  </a>
+                </div>
+              </div>
+              {cfg.requestReview.url && (
+                <p class="review only-block">
+                  {t(l).reviewPrompt}{' '}
+                  <a href={cfg.requestReview.url} data-review data-track="request_review">
+                    {t(l).requestReview}
+                  </a>
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>

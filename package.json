@@ -1,0 +1,46 @@
+{
+  "name": "shadow-ai-warning-pages",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Fast, brandable warning and block pages for unapproved (shadow) AI tools, for Zscaler and other web gateways.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alwin den Herder",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview --port 4321",
+    "typecheck": "astro sync && tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "check": "npm run lint && npm run typecheck && npm test && npm run build && npm run test:e2e",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write . && eslint --fix ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Alwindh/Shadow-AI-Warning-Pages.git"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.8",
+    "astro": "^7.5.2",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}
