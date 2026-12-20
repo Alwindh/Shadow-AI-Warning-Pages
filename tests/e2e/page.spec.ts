@@ -79,7 +79,7 @@ test('shows the reasons list', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 2, name: 'Why this matters' })).toBeVisible();
   await expect(page.locator('.reasons li:visible')).toHaveCount(4);
-  await expect(page.getByText('Privacy (GDPR)')).toBeVisible();
+  await expect(page.getByText('Personal data is protected')).toBeVisible();
 });
 
 test.describe('continue anyway', () => {

@@ -14,11 +14,11 @@ text:
         - Uploading files or company data to this AI tool is not allowed. To work with company documents, use {alternative}.
     reasons:
       - icon: data
-        title: Your files leave {organisation}
-        text: Uploads can be stored and used to train AI.
+        title: Your files aren't private
+        text: The AI company can keep them and use them to train their AI.
       - icon: security
-        title: Confidential information
-        text: Customer and company details must stay inside.
+        title: Company information can leak
+        text: Contracts, plans and customer files must stay inside {organisation}.
       - icon: privacy
-        title: Privacy (GDPR)
-        text: Personal data may not go to unapproved services.
+        title: Personal data is protected
+        text: By law (GDPR), files with names or customer details can't go into outside tools.
