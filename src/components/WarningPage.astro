@@ -95,30 +95,6 @@ const def = cfg.defaultLocale;
                 </ul>
               </div>
             )}
-            <div class="actions">
-              <a class="btn btn-primary" href={alternative.url} data-track="alternative">
-                {format(t(l).useAlternative, vars)}
-              </a>
-              <div class="continue only-warn if-continue">
-                {cfg.requireAcknowledgement && (
-                  <label class="ack">
-                    <input type="checkbox" data-ack />
-                    {t(l).acknowledge}
-                  </label>
-                )}
-                <a
-                  class="btn btn-secondary"
-                  href="#"
-                  data-continue
-                  data-track="continue"
-                  data-busy-label={t(l).continuing}
-                  data-busy-label-site={t(l).continuingTo}
-                >
-                  {t(l).continue}
-                </a>
-                <p class="note">{t(l).continueNote}</p>
-              </div>
-            </div>
             {(readMoreUrl || supportHref) && (
               <ul class="links">
                 {readMoreUrl && (
@@ -135,37 +111,32 @@ const def = cfg.defaultLocale;
                 )}
               </ul>
             )}
-            <details>
-              <summary>{t(l).details}</summary>
-              <dl>
-                <dt class="if-site">Website</dt>
-                <dd class="if-site" data-slot="site"></dd>
-                <dt data-if="category" hidden>
-                  {t(l).category}
-                </dt>
-                <dd data-if="category" data-slot="category" hidden></dd>
-                <dt data-if="rule" hidden>
-                  {t(l).rule}
-                </dt>
-                <dd data-if="rule" data-slot="rule" hidden></dd>
-                <dt>{t(l).time}</dt>
-                <dd data-slot="time"></dd>
-                <dt>{t(l).page}</dt>
-                <dd data-slot="page"></dd>
-              </dl>
-              <p class="copy if-js">
-                <button
-                  type="button"
-                  class="btn btn-secondary btn-small"
-                  data-copy
-                  data-copied={t(l).copied}
-                  data-copy-failed={t(l).copyFailed}
-                >
-                  {t(l).copyDetails}
-                </button>
-                <span role="status" data-copy-status></span>
-              </p>
-            </details>
+            <div class="actions">
+              <a class="btn btn-primary" href={alternative.url} data-track="alternative">
+                {format(t(l).useAlternative, vars)}
+              </a>
+              <div class="continue only-warn if-continue">
+                <p class="note">{t(l).continueNote}</p>
+                <div class="continue-row">
+                  {cfg.requireAcknowledgement && (
+                    <label class="ack">
+                      <input type="checkbox" data-ack />
+                      {t(l).acknowledge}
+                    </label>
+                  )}
+                  <a
+                    class="btn btn-secondary"
+                    href="#"
+                    data-continue
+                    data-track="continue"
+                    data-busy-label={t(l).continuing}
+                    data-busy-label-site={t(l).continuingTo}
+                  >
+                    {t(l).continue}
+                  </a>
+                </div>
+              </div>
+            </div>
           </section>
         );
       })}

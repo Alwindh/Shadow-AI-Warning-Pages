@@ -12,17 +12,17 @@ text:
         - '{organisation} has not approved this AI tool for work. Use {alternative} instead: it is approved and keeps your data within {organisation}.'
       block:
         - '{organisation} does not allow this AI tool for work. Use {alternative} instead: it is approved and keeps your data within {organisation}.'
-    # icon: data, privacy, legal, accuracy or security
+    # icon: data, privacy, legal, accuracy or security. Keep each text to one short sentence.
     reasons:
       - icon: data
         title: Your data leaves {organisation}
-        text: What you type or upload can be stored on outside servers and used to train AI models.
+        text: What you enter can be stored and used to train AI.
       - icon: privacy
         title: Privacy (GDPR)
-        text: Personal data of colleagues or customers may not be shared with unapproved services.
+        text: Personal data may not go to unapproved services.
       - icon: legal
         title: Legal and copyright
-        text: The terms of use can give the provider rights to your content, and answers can contain copyrighted material.
+        text: Terms can claim rights to what you share.
       - icon: accuracy
         title: Unreliable answers
-        text: AI tools can make things up. Always check the output before you use it.
+        text: AI can make things up. Always check the output.

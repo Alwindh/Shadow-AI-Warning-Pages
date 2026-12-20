@@ -35,63 +35,6 @@ function logger(): Logger | undefined {
   return undefined;
 }
 
-/** Day-month-year, 24-hour, with time zone, e.g. "20 Dec 2026, 14:10:11 CET". */
-function formatTime(date: Date): string {
-  try {
-    return date.toLocaleString('en-GB', {
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-      second: '2-digit',
-      hourCycle: 'h23',
-      timeZoneName: 'short',
-    });
-  } catch {
-    return date.toISOString();
-  }
-}
-
-function copyText(text: string): Promise<void> {
-  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text);
-  return new Promise((resolve, reject) => {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.className = 'visually-hidden';
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(area);
-    if (ok) resolve();
-    else reject(new Error('copy failed'));
-  });
-}
-
-function wireCopy(root: ParentNode): void {
-  root.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((button) => {
-    const details = button.closest('details');
-    const status = details?.querySelector<HTMLElement>('[data-copy-status]');
-    button.addEventListener('click', () => {
-      const lines: string[] = [];
-      details?.querySelectorAll('dt').forEach((dt) => {
-        const dd = dt.nextElementSibling as HTMLElement | null;
-        if (dt.hidden || !dd || dd.hidden || getComputedStyle(dt).display === 'none') return;
-        const tidy = (el: Element) => (el.textContent || '').replace(/\s+/g, ' ').trim();
-        lines.push(`${tidy(dt)}: ${tidy(dd)}`);
-      });
-      const say = (attr: string) => {
-        if (status) status.textContent = button.getAttribute(attr) || '';
-      };
-      copyText(lines.join('\n')).then(
-        () => say('data-copied'),
-        () => say('data-copy-failed'),
-      );
-    });
-  });
-}
-
 /** "Continue anyway": show "Continuing to …" and ignore extra clicks while the browser navigates. */
 function wireContinue(root: ParentNode, host: string): void {
   root.querySelectorAll<HTMLAnchorElement>('a[data-continue]').forEach((link) => {
@@ -143,13 +86,6 @@ function fill(
   if (ctx.continueUrl) html.setAttribute('data-can-continue', '');
 
   root.querySelectorAll<HTMLElement>('[data-slot="site"]').forEach((el) => (el.textContent = host));
-  root.querySelectorAll<HTMLElement>('[data-slot="category"]').forEach((el) => (el.textContent = ctx.category || ''));
-  root.querySelectorAll<HTMLElement>('[data-slot="rule"]').forEach((el) => (el.textContent = ctx.rule || ''));
-  const time = formatTime(new Date());
-  root.querySelectorAll<HTMLElement>('[data-slot="time"]').forEach((el) => (el.textContent = time));
-  root.querySelectorAll<HTMLElement>('[data-slot="page"]').forEach((el) => (el.textContent = `${props.profile} (${mode})`));
-  root.querySelectorAll<HTMLElement>('[data-if="category"]').forEach((el) => (el.hidden = !ctx.category));
-  root.querySelectorAll<HTMLElement>('[data-if="rule"]').forEach((el) => (el.hidden = !ctx.rule));
 
   const block = root.querySelector<HTMLElement>(`section[data-locale="${locale}"]`);
   const title = block && block.getAttribute(`data-title-${mode}`);
@@ -158,8 +94,6 @@ function fill(
   root.querySelectorAll<HTMLAnchorElement>('a[data-continue]').forEach((a) => {
     if (ctx.continueUrl) a.href = ctx.continueUrl;
   });
-
-  wireCopy(root);
 
   if (cfg.requireAcknowledgement) {
     root.querySelectorAll<HTMLInputElement>('input[data-ack]').forEach((box) => {
@@ -196,7 +130,6 @@ function start(): void {
   const params = new URLSearchParams(location.search);
   const ctx = adapter().parse(params);
   const mode = pickMode(params.get('mode'), html.getAttribute('data-path-mode'), ctx.mode, html.getAttribute('data-default-mode'));
-  html.setAttribute('data-js', '');
   const locale = pickLocale(params.get('lang'), navigator.languages || [navigator.language], cfg.locales, cfg.defaultLocale);
   // Without a way to continue, a warning would be a dead end with a misleading button: the button is hidden by CSS.
   html.setAttribute('data-mode', mode);

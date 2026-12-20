@@ -21,7 +21,7 @@ Zscaler appends `url`, `cat`, `reason`, `reasoncode`, `rule`, `action`, `kind`, 
 | Parameter     | Use                                                                                                 |
 | ------------- | --------------------------------------------------------------------------------------------------- |
 | `url`         | Shown as host name ("You tried to open: chatgpt.com"), used to continue                             |
-| `cat`, `rule` | Shown under "Details for the service desk", logged                                                  |
+| `cat`, `rule` | Logged (when logging is on)                                                                         |
 | `action`      | Sets warn mode if it contains caution, warn or coach, and block otherwise (an explicit `mode` wins) |
 | `zsq`         | Request id for "continue anyway" (the part before the text `zsq`)                                   |
 | `user`        | Only logged when `logging.includeUser` is on                                                        |

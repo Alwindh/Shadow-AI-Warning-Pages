@@ -15,10 +15,10 @@ text:
     reasons:
       - icon: data
         title: Your files leave {organisation}
-        text: Uploads can be stored on outside servers and used to train AI models.
+        text: Uploads can be stored and used to train AI.
       - icon: security
         title: Confidential information
-        text: Documents often hold customer, financial or strategic details that must stay inside {organisation}.
+        text: Customer and company details must stay inside.
       - icon: privacy
         title: Privacy (GDPR)
-        text: Personal data in files may not be shared with unapproved services.
+        text: Personal data may not go to unapproved services.

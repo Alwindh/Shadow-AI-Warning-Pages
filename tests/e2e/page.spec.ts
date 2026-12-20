@@ -91,35 +91,11 @@ test.describe('continue anyway', () => {
     await expect(cont).toHaveAttribute('aria-disabled', 'true');
     await cont.click({ force: true });
     await expect(cont).toHaveText('Continue anyway');
-    await expect(page.getByLabel('I understand the risks and the AI policy')).toBeFocused();
-    await page.getByLabel('I understand the risks and the AI policy').check();
+    await expect(page.getByLabel('I understand the risks')).toBeFocused();
+    await page.getByLabel('I understand the risks').check();
     await expect(cont).toHaveAttribute('aria-disabled', 'false');
     await cont.click();
     await expect(cont).toHaveText('Continuing to chatgpt.com…');
-  });
-});
-
-test.describe('details', () => {
-  test('time is day-month-year, 24-hour', async ({ page }) => {
-    await page.goto(`/?${ZS}`);
-    await page.locator('summary:visible').click();
-    await expect(page.locator('dd[data-slot="time"]:visible')).toHaveText(/^\d{1,2} [A-Z][a-z]{2} \d{4}, \d{2}:\d{2}:\d{2}/);
-  });
-
-  test('copy details puts a summary on the clipboard', async ({ page, context, browserName }) => {
-    // Clipboard permissions can only be granted in Chromium; elsewhere just check the user gets feedback.
-    const canRead = browserName === 'chromium';
-    if (canRead) await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    await page.goto(`/?mode=warn&${ZS}`);
-    await page.locator('summary:visible').click();
-    await page.getByRole('button', { name: 'Copy details' }).click();
-    await expect(page.getByRole('status')).toHaveText(/Details copied|Copying did not work/);
-    if (!canRead) return;
-    await expect(page.getByRole('status')).toHaveText(/Details copied/);
-    const text = await page.evaluate(() => navigator.clipboard.readText());
-    expect(text).toContain('Website: chatgpt.com');
-    expect(text).toContain('Rule: 42');
-    expect(text).toContain('Page: default (warn)');
   });
 });
 
@@ -128,8 +104,7 @@ test('parameters are shown as text, never as HTML', async ({ page }) => {
   let dialog = false;
   page.on('dialog', async (d) => ((dialog = true), d.dismiss()));
   await page.goto(`/?url=https%3A%2F%2Fchatgpt.com&cat=${evil}&rule=${evil}`);
-  await page.locator('summary:visible').click();
-  await expect(page.locator('dd[data-slot="category"]:visible')).toHaveText('<img src=x onerror=alert(1)>');
+  await expect(page.locator('.site strong:visible')).toHaveText('chatgpt.com');
   expect(dialog).toBe(false);
   expect(await page.locator('img').count()).toBe(0);
 });
@@ -139,7 +114,6 @@ test('no console errors or CSP violations', async ({ page }) => {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`/?mode=warn&${ZS}`);
-  await page.locator('summary:visible').click();
   expect(errors).toEqual([]);
 });
 
@@ -168,7 +142,6 @@ test.describe('layout and accessibility', () => {
       test(`axe: no WCAG A/AA issues (${mode}, ${scheme})`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: scheme });
         await page.goto(`/?mode=${mode}&${ZS}`);
-        await page.locator('summary:visible').click();
         const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']).analyze();
         expect(result.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
       });
@@ -200,9 +173,13 @@ test.describe('layout and accessibility', () => {
     }
   });
 
-  test('keyboard: Tab reaches the main action first', async ({ page }) => {
+  test('keyboard: Tab follows the visual order', async ({ page }) => {
     await page.goto(`/?mode=warn&${ZS}`);
     await page.keyboard.press('Tab');
+    await expect(page.getByRole('link', { name: 'Read the AI policy' })).toBeFocused();
+    await page.keyboard.press('Tab');
     await expect(page.getByRole('link', { name: 'Go to Microsoft 365 Copilot' })).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(page.getByLabel('I understand the risks')).toBeFocused();
   });
 });
