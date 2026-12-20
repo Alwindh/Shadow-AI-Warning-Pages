@@ -9,6 +9,13 @@ updates:
       minor-and-patch:
         update-types: [minor, patch]
     open-pull-requests-limit: 5
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet (peer typescript <6.1). Lift once it does.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Keep Node types on the Node version CI and engines target (22), so code can't use newer APIs.
+      - dependency-name: '@types/node'
+        update-types: [version-update:semver-major]
   - package-ecosystem: github-actions
     directory: /
     schedule:
