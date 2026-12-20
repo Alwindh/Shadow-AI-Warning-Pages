@@ -12,7 +12,7 @@ export const ui = {
     readMore: 'Read the AI policy',
     help: 'Need help or think this is a mistake?',
     contactSupport: 'Contact the service desk',
-    whyTitle: 'Why this matters',
+    whyTitle: 'Why this tool is restricted',
     continuing: 'Continuing…',
     continuingTo: 'Continuing to {site}…',
   },

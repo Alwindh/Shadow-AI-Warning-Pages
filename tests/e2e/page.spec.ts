@@ -77,9 +77,9 @@ test.describe('mode paths', () => {
 
 test('shows the reasons list', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { level: 2, name: 'Why this matters' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 2, name: 'Why this tool is restricted' })).toBeVisible();
   await expect(page.locator('.reasons li:visible')).toHaveCount(4);
-  await expect(page.getByText('Personal data is protected')).toBeVisible();
+  await expect(page.getByText('Privacy and GDPR')).toBeVisible();
 });
 
 test.describe('continue anyway', () => {

@@ -16,14 +16,14 @@ text:
     # icon: data, privacy, legal, accuracy or security. Keep each text to one short sentence.
     reasons:
       - icon: data
-        title: What you type isn't private
-        text: The AI company can keep it and use it to train their AI.
+        title: Data confidentiality
+        text: Information you enter may be stored by the provider and used to train its models.
       - icon: privacy
-        title: Personal data is protected
-        text: By law (GDPR), names and customer details can't go into outside tools.
+        title: Privacy and GDPR
+        text: Personal data may only be processed in approved, contracted services.
       - icon: legal
-        title: Your work may not stay yours
-        text: Some tools can reuse what you put in, and answers can copy others' work.
+        title: Intellectual property
+        text: Provider terms may claim rights to your input, and output may infringe third-party rights.
       - icon: accuracy
-        title: AI can be wrong
-        text: It can sound confident and still make things up. Always check.
+        title: Accuracy and accountability
+        text: Generated output can be incorrect. You remain responsible for the work you deliver.

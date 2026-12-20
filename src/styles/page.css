@@ -115,11 +115,8 @@ h2 {
   padding: 0;
   display: grid;
   gap: 0.75rem 1.5rem;
-}
-@media (min-width: 40rem) {
-  .reasons ul {
-    grid-template-columns: 1fr 1fr;
-  }
+  /* Two columns when each can be at least 15rem wide; follows the user's text size. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
 }
 .reasons li {
   display: flex;
